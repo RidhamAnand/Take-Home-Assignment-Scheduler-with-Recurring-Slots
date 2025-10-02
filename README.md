@@ -1,120 +1,237 @@
-# Scheduler App - Complete Setup Guide# Weekly Scheduler App
+# Weekly Scheduler# Scheduler App - Complete Setup Guide# Weekly Scheduler App
 
 
 
-A full-stack scheduler application with recurring weekly slots built with React, TypeScript, Tailwind CSS, Node.js, Express, and PostgreSQL.A full-stack application for managing recurring weekly schedule slots with exception handling.
+A simple scheduler app for managing recurring weekly time slots. Built with React and Node.js.
 
 
 
-## 📋 Features## 🚀 Live Demo
+## FeaturesA full-stack scheduler application with recurring weekly slots built with React, TypeScript, Tailwind CSS, Node.js, Express, and PostgreSQL.A full-stack application for managing recurring weekly schedule slots with exception handling.
 
 
 
-- ✅ Create recurring weekly schedule slots- **Frontend**: [Deployed on Vercel](https://your-scheduler-app.vercel.app)
+- Create weekly recurring schedules
 
-- ✅ Maximum 2 slots per day- **Backend API**: [Deployed on Render](https://your-scheduler-api.onrender.com)
+- Maximum 2 time slots per day
 
-- ✅ Simple and clean UI matching the mockup
+- Navigate between weeks## 📋 Features## 🚀 Live Demo
 
-- ✅ Time conflict validation## 📋 Features
+- Time conflict validation
 
-- ✅ Infinite scroll for future weeks
-
-- ✅ RESTful API### Core Functionality
-
-- ✅ Full TypeScript support- ✅ Create recurring weekly schedule slots
-
-- ✅ Responsive design with Tailwind CSS- ✅ Maximum 2 slots per day
-
-- ✅ Edit individual occurrences (creates exceptions)
-
-## 🚀 Quick Start- ✅ Delete individual occurrences (creates exceptions)
-
-- ✅ Time conflict validation
-
-### Prerequisites- ✅ Weekly calendar view with infinite scroll
-
-- ✅ Responsive design for mobile and desktop
-
-- Node.js 18+ installed
-
-- PostgreSQL database (local or cloud)### Technical Features
-
-- ✅ RESTful API with proper error handling
-
-### Backend Setup- ✅ PostgreSQL database with proper schema design
-
-- ✅ Optimistic UI updates
-
-1. Navigate to backend directory:- ✅ Form validation and error handling
-
-```bash- ✅ Clean separation of recurring patterns and exceptions
-
-cd backend
-
-```## 🏗️ Architecture
+- Clean, minimal interface
 
 
 
-2. Install dependencies:### Backend (Node.js + TypeScript + PostgreSQL)
+## Tech Stack- ✅ Create recurring weekly schedule slots- **Frontend**: [Deployed on Vercel](https://your-scheduler-app.vercel.app)
 
-```bash```
 
-npm installbackend/
 
-```├── src/
+**Frontend:** React, TypeScript, Tailwind CSS  - ✅ Maximum 2 slots per day- **Backend API**: [Deployed on Render](https://your-scheduler-api.onrender.com)
 
-│   ├── routes/           # API routes
+**Backend:** Node.js, Express, TypeScript  
 
-3. Create `.env` file:│   ├── services/         # Business logic
+**Database:** SQLite- ✅ Simple and clean UI matching the mockup
 
-```bash│   ├── migrations/       # Database migrations
 
-cp .env.example .env│   ├── types.ts          # TypeScript interfaces
 
-```│   ├── validation.ts     # Request validation schemas
+## Getting Started- ✅ Time conflict validation## 📋 Features
 
-│   ├── database.ts       # Database connection
 
-4. Update `.env` with your database credentials:│   └── index.ts          # Application entry point
 
-```├── knexfile.ts          # Database configuration
+### Prerequisites- ✅ Infinite scroll for future weeks
 
-NODE_ENV=development└── package.json
+- Node.js 18+
 
-PORT=3001```
+- npm- ✅ RESTful API### Core Functionality
 
-DATABASE_URL=postgresql://username:password@localhost:5432/scheduler_db
 
-```### Frontend (React + TypeScript + Tailwind CSS)
+
+### Installation- ✅ Full TypeScript support- ✅ Create recurring weekly schedule slots
+
+
+
+1. Clone the repository- ✅ Responsive design with Tailwind CSS- ✅ Maximum 2 slots per day
+
+```bash
+
+git clone https://github.com/RidhamAnand/Take-Home-Assignment-Scheduler-with-Recurring-Slots.git- ✅ Edit individual occurrences (creates exceptions)
+
+cd Take-Home-Assignment-Scheduler-with-Recurring-Slots
+
+```## 🚀 Quick Start- ✅ Delete individual occurrences (creates exceptions)
+
+
+
+2. Setup backend- ✅ Time conflict validation
+
+```bash
+
+cd backend### Prerequisites- ✅ Weekly calendar view with infinite scroll
+
+npm install
+
+node init-db.js  # Creates SQLite database- ✅ Responsive design for mobile and desktop
+
+npm run dev      # Starts on port 3001
+
+```- Node.js 18+ installed
+
+
+
+3. Setup frontend (in new terminal)- PostgreSQL database (local or cloud)### Technical Features
+
+```bash
+
+cd frontend- ✅ RESTful API with proper error handling
+
+npm install
+
+npm run dev      # Starts on port 3000### Backend Setup- ✅ PostgreSQL database with proper schema design
 
 ```
 
-5. Run database migrations:frontend/
+- ✅ Optimistic UI updates
+
+4. Open http://localhost:3000
+
+1. Navigate to backend directory:- ✅ Form validation and error handling
+
+## Usage
+
+```bash- ✅ Clean separation of recurring patterns and exceptions
+
+**Creating a schedule:**
+
+1. Click "New Schedule"cd backend
+
+2. Pick a date and time
+
+3. Check "Repeat Weekly" for recurring slots```## 🏗️ Architecture
+
+4. Click "Create Schedule"
+
+
+
+**Deleting:**
+
+- Click delete on any schedule2. Install dependencies:### Backend (Node.js + TypeScript + PostgreSQL)
+
+- Deleting a recurring schedule removes all instances
+
+```bash```
+
+## Project Structure
+
+npm installbackend/
+
+```
+
+backend/```├── src/
+
+  ├── src/
+
+  │   ├── routes/         # API endpoints│   ├── routes/           # API routes
+
+  │   ├── services/       # Business logic
+
+  │   └── database.ts     # Database config3. Create `.env` file:│   ├── services/         # Business logic
+
+  └── scheduler.db        # SQLite database
+
+```bash│   ├── migrations/       # Database migrations
+
+frontend/
+
+  ├── src/cp .env.example .env│   ├── types.ts          # TypeScript interfaces
+
+  │   ├── App.tsx         # Main component
+
+  │   ├── api.ts          # API calls```│   ├── validation.ts     # Request validation schemas
+
+  │   └── types.ts        # TypeScript types
+
+  └── package.json│   ├── database.ts       # Database connection
+
+```
+
+4. Update `.env` with your database credentials:│   └── index.ts          # Application entry point
+
+## API Endpoints
+
+```├── knexfile.ts          # Database configuration
+
+**GET** `/api/schedules?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`  
+
+Get schedules for date rangeNODE_ENV=development└── package.json
+
+
+
+**POST** `/api/schedules`  PORT=3001```
+
+Create new schedule
+
+```jsonDATABASE_URL=postgresql://username:password@localhost:5432/scheduler_db
+
+{
+
+  "date": "2025-10-02",```### Frontend (React + TypeScript + Tailwind CSS)
+
+  "start_time": "09:00",
+
+  "end_time": "10:00",```
+
+  "is_recurring": true
+
+}5. Run database migrations:frontend/
+
+```
 
 ```bash├── src/
 
-npm run migrate│   ├── components/       # React components
+**DELETE** `/api/schedules/:id`  
 
-```│   ├── types.ts          # TypeScript interfaces
-
-│   ├── api.ts            # API service layer
-
-6. Start the development server:│   ├── utils.ts          # Utility functions
-
-```bash│   ├── App.tsx           # Main app component
-
-npm run dev│   └── main.tsx          # React entry point
-
-```├── tailwind.config.js    # Tailwind configuration
-
-└── package.json
-
-Backend will run on `http://localhost:3001````
+Delete schedulenpm run migrate│   ├── components/       # React components
 
 
 
-### Frontend Setup## 🗄️ Database Schema
+## Database Schema```│   ├── types.ts          # TypeScript interfaces
+
+
+
+```sql│   ├── api.ts            # API service layer
+
+schedules (
+
+  id              INTEGER PRIMARY KEY6. Start the development server:│   ├── utils.ts          # Utility functions
+
+  date            DATE
+
+  start_time      TEXT```bash│   ├── App.tsx           # Main app component
+
+  end_time        TEXT
+
+  is_recurring    BOOLEANnpm run dev│   └── main.tsx          # React entry point
+
+  day_of_week     INTEGER
+
+  created_at      TIMESTAMP```├── tailwind.config.js    # Tailwind configuration
+
+)
+
+```└── package.json
+
+
+
+## NotesBackend will run on `http://localhost:3001````
+
+
+
+- Recurring schedules are stored once and rendered dynamically on the frontend
+
+- SQLite was chosen for simplicity (no Docker needed)
+
+- Max 2 slots per day is validated both client and server side### Frontend Setup## 🗄️ Database Schema
+
 
 
 
